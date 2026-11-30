@@ -1,0 +1,25 @@
+class Solution {
+public:
+    int characterReplacement(string s, int k) {
+        //tc=o(n)
+        //sc=o(1)
+        int n=s.size();
+        int i=0,j=0;
+        int maxi=0;
+        unordered_map<char,int>char_count;
+        int max_freq=0;//here we can convert any character of string it to any other uppercase so we take maxfreq variable here
+
+        while(j<n){
+          char_count[s[j]]++;//increase count of curr char
+          max_freq=max(max_freq,char_count[s[j]]);//max freq in curr sliding window
+          //chars need to be changed=window size- maxfreq.it means maxfreq waale character ko max k baar add kar skte hai
+          if( (j-i+1)-max_freq > k){//slide the window or shrink the window(sliding window condition)
+             char_count[s[i]]--;
+             i++;
+          }
+          maxi=max(maxi,j-i+1);
+          j++;
+        }
+        return maxi;
+    }
+};
