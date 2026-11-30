@@ -1,0 +1,29 @@
+class Solution {
+public:
+    int lengthOfLongestSubstring(string s) {
+        //in case of substring always thinks about two pointer,sliding window,hash map;
+
+        //Time Complexity : O(n)
+//Space Complexity : O(1)
+        int n=s.size();
+    unordered_map<char,int>count;
+
+    int i=0,j=0;
+    int maxi=0;
+
+    while(j<n){
+        count[s[j]]++;
+
+        while(i<n && i<j && count[s[j]]>1){//i<n condition add because s[n] gives error
+        //i<j because i>j hoga to window invalid hojaegi because window is  i------j.
+            count[s[i]]--;
+            i++;
+        
+        }
+
+        maxi=max(maxi,j-i+1);//length of sliding window is j-i+1;
+        j++;
+    }
+    return maxi;
+    }
+};
