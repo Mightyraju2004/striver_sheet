@@ -1,0 +1,35 @@
+class Solution {
+public:
+    int totalFruit(vector<int>& fruits) {
+        int n = fruits.size();
+        unordered_map<int, int> mp; // Stores frequency of each fruit type in current window [i, j]
+        int maxi = 0;               // Tracks maximum valid window length (max fruits collected)
+        int i = 0;                  // Left pointer of the sliding window
+        int j = 0;                  // Right pointer of the sliding window
+
+        // Expand window to the right with j
+        while (j < n) {
+            mp[fruits[j]]++; // Add current fruit to the window
+
+            // More than 2 fruit types (keys) means window is invalid; shrink from left
+            //generally sliding window left (i) se shrink hota hai aur right (j) se expand hota hai.
+            //mp.size() Returns total number of unique keys in the map
+            // mp.count(key) Checks if a specific key exists in the map
+            // Using mp.count(99) safely checks for 99 without adding 99 to the map, whereas writing mp[99] inserts {99, 0} and increases mp.size().
+            while (mp.size() > 2) {
+                mp[fruits[i]]--;
+                // Erase key when count hits 0 so mp.size() reflects only active fruit types
+                if (mp[fruits[i]] == 0) {
+                    mp.erase(fruits[i]);
+                }
+                i++;
+            }
+
+            // Window [i, j] now has at most 2 distinct fruit types
+            maxi = max(maxi, j - i + 1);
+            j++;
+        }
+
+        return maxi;
+    }
+};
