@@ -1,0 +1,24 @@
+class Solution {
+  public:
+    int longestKSubstr(string &s, int k) {
+        // code here
+
+                int n = s.length();
+                int i=0,j=0;
+                int maxi=-1;
+                unordered_map<char,int>mp;
+
+                while(j<n){
+                    mp[s[j]]++;
+                    while(mp.size()>k){
+                        mp[s[i]]--;
+                        if(mp[s[i]]==0) mp.erase(s[i]);
+                        i++;
+                    }
+                    if(mp.size()<=k) maxi=max(maxi,j-i+1); //if exactly k character bolta then we write == instead of <=
+                    j++;
+                }
+                return maxi;
+
+    }
+};
