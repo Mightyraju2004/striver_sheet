@@ -1,0 +1,21 @@
+class Solution {
+public:
+    int maxScore(vector<int>& cardPoints, int k) {
+        int n = cardPoints.size();
+        int l_sum=0,r_sum=0,max_sum=0;
+        //sliding window
+        for (int i = 0; i<=k-1; i++) {
+            l_sum += cardPoints[i];//leftsum
+        }
+
+        max_sum = l_sum;
+        int r_index = n-1;
+        for (int i = k-1; i>=0; i--) {
+            l_sum -= cardPoints[i];    //leftsum     
+            r_sum += cardPoints[r_index--];   //rightsum
+            max_sum = max(max_sum,l_sum+r_sum);
+        }
+
+        return max_sum;
+    }
+};
