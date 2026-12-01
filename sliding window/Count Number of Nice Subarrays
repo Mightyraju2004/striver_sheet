@@ -1,0 +1,41 @@
+class Solution {
+public:
+    int numberOfSubarrays(vector<int>& nums, int k) {
+        int n = nums.size();
+        int i =0;
+        int j =0;
+        int result=0;
+        int oddcount=0;
+        int count=0;
+
+        while(j<n){
+
+            if(nums[j]%2!=0) {
+            oddcount++;
+            count =0;
+            }
+            //[2,1,2] :output=4 [2,1],[1], push element 2 in prev two vectors to get [2,1,2],[1,2]
+
+            while(oddcount==k){//shrink the window to get more subarrays of oddcount k
+               count++;
+               if(i<n && nums[i]%2==1){
+                oddcount--;
+               }
+               i++;
+            }
+            result+=count;
+            j++;
+          }
+
+       return result;
+    }
+};
+ //brute force(o(n2))
+        // for(int i=0;i<n;i++){
+        //     int odd=0;
+        //     for(int j=i;j<n;j++){
+        //         if(nums[j]%2!=0) odd++;
+        //         if(odd==k) ans+=1;
+        //     }
+        // }
+        // return ans;
