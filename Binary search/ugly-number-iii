@@ -1,0 +1,50 @@
+class Solution {
+public:
+
+typedef long long ll;
+ll ab,bc,ac,abc;
+//ll ab means the box ab is big enough to store a long long value—only if the calculation on the right side (= ...) actually produces a valid long long value in the first place.
+
+// Why 1LL is needed: Multiplying by 1LL converts a 32-bit int (max $\approx 2 \times 10^9$) into a 64-bit long long (max $\approx 9 \times 10^{18}$) before any multiplication or lcm() calculation runs.
+// Why ll ab = lcm(a, b) still overflows: C++ determines the calculation type strictly from the inputs (int a, int b), not the destination (ll ab). Without 1LL, lcm(a, b) computes inside a 32-bit int workspace, overflows when numbers exceed $2 \times 10^9$ (e.g., $10^9 \times 10^9 = 10^{18}$), and copies an already-corrupted value into ab.
+// When you can skip 1LL: Only when the input variables themselves are already declared as long long (ll). Since a, b, and c are int parameters in your function, 1LL * is required on them.
+
+ll CountUglNumbers(ll n,ll a,ll b,ll c){
+    //inclusion exclusion principle
+    //aUbUc
+     ll count = n/a + n/b + n/c;
+
+        count -= n/ab;
+        count -= n/bc;
+        count -= n/ac;
+
+        count += n/abc;
+
+        return count;
+}
+    int nthUglyNumber(int n, int a, int b, int c) {
+
+         ab=lcm(1LL*a,1LL*b);//tc=o(log(min(a,b)));//a and b become long long
+         bc=lcm(1LL*b,1LL*c);
+         ac=lcm(1LL*a,1LL*c);
+         abc=lcm(1LL*ab,1LL*c);
+        
+         ll result = 2e9;
+
+         ll l=1;
+         ll r=2e9;
+
+//tc: o(logn) binary search
+         while(l<=r){
+            ll mid = l+(r-l)/2;
+            
+            if(CountUglNumbers(mid,a,b,c)>=n){//ugly numbers upto mid
+                    result = mid;
+                    r = mid-1;
+            }
+            else l=mid+1;
+         }
+
+         return result;
+    }
+};
