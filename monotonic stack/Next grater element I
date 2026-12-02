@@ -8,6 +8,9 @@ public:
     
         stack<int>st;
        //traverse nums2 from back because we have to see next greater element in right side so we have to store them in stack
+       //monotonic decreasing stack(NGEL(i=0 to m-1),NGER(i=m-1 to 0))
+       //monotonic increasing stack(NSEL(i=0 to m-1),NSER(i=m-1 to 0))
+       //here monotonic decreasing stack is used
        for(int i=m-1;i>=0;i--){
         while(!st.empty() && st.top()<=nums2[i]){
             st.pop();
