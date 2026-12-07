@@ -1,0 +1,39 @@
+class Solution { 
+public:
+//Approach-(Simple and straight forward convert to minutes and sort)
+//T.C : O(n*2^n) //2^n possiblities and for each possiblity we run for loop n times
+//S.C : O(2^n) //The result vector stores all possible outcomes. The number of results is at most exponential in terms of the number of operators, so the space required to store the results is O(2^n).
+vector<int>solve(string s){
+    vector<int>result;
+    
+    for(int i=0;i<s.length();i++){
+        if(s[i]=='+' || s[i]=='-' || s[i]=='*'){
+            vector<int> left_results = solve(s.substr(0,i));//0 is starting index upto i length
+            vector<int> right_results = solve(s.substr(i+1));//i+1 index se full length
+
+             for(int x : left_results) {
+                    for(int y : right_results) {
+                        if(s[i] == '+') {
+                            result.push_back(x+y);
+                        } else if(s[i] == '-') {
+                            result.push_back(x-y);
+                        } else {
+                            result.push_back(x*y);
+                        }
+                    }
+                }
+            }
+        }
+
+
+        if(result.empty()) {
+            result.push_back(stoi(s));
+        }
+
+        return result;
+    
+}
+    vector<int> diffWaysToCompute(string expression) {
+        return solve(expression);
+    }
+};
