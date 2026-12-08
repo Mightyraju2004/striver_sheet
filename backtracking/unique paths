@@ -1,0 +1,53 @@
+class Solution {
+public:
+int t[101][101];
+int solve(int i,int j,int m,int n){
+    if(i>=m||j>=n)
+    return 0;
+    if(i==m-1 && j==n-1)
+    return 1;//ek path mil gya
+    if(t[i][j]!=-1)
+    return t[i][j];
+    int right=solve(i,j+1,m,n);//ith row,j+1 th col
+    int down=solve(i+1,j,m,n);//i+1 th row,jth col
+    return t[i][j]=right+down;
+}
+int uniquePaths(int m, int n) {
+    memset(t,-1,sizeof(t));
+return solve(0,0,m,n);
+}
+};
+
+// class Solution {
+// public:
+//     int t[101][101];
+//     int result = 0;
+
+//     vector<vector<int>> dirs = {
+//         {0, 1},  // Right
+//         {1, 0}   // Down
+//     };
+
+//     void solve(int i, int j, int m, int n) {
+//         if (i >= m || j >= n)
+//             return;
+
+//         if (i == m-1 && j == n-1) {
+//             result++;
+//             return;
+//         }
+
+//         for (int k = 0; k < dirs.size(); k++) {
+//             int ni = i + dirs[k][0];
+//             int nj = j + dirs[k][1];
+
+//             solve(ni, nj, m, n);
+//         }
+//     }
+
+//     int uniquePaths(int m, int n) {
+//         result = 0;
+//         solve(0, 0, m, n);
+//         return result;
+//     }
+// };
