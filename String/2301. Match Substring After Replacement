@@ -1,0 +1,36 @@
+class Solution {
+public:
+    bool matchReplacement(string s, string sub, vector<vector<char>>& mappings) {
+        int m = s.length();
+        int n = sub.length();
+
+        unordered_map<char,unordered_set<char>>mp;
+
+        for(auto &mapping:mappings){
+            char from = mapping[0];
+            char to = mapping[1];
+
+            mp[from].insert(to);
+        }
+
+        for(int i=0;i<=m-n;i++){
+            bool found = true;
+
+            for(int j=0;j<n;j++){
+                char c1 = sub[j];
+                char c2 = s[i+j];
+
+                if(c1 != c2 && !mp[c1].count(c2)){
+                    found = false;
+                    break;
+                }
+            }
+            if(found) return true;
+        }
+       return false;
+    }
+};
+
+// mp.count(key) only reads the container and check key is exist or not in the map. Writing if (mp[key]) inserts key into the map with a default value (0) if it wasn't already there, wasting memory and polluting mp.size().
+
+// mp[c1].count(c2) ka seedha matlab hai:"Kya c1 key ke andar (uske corresponding set ya inner map mein) c2 present hai?"
