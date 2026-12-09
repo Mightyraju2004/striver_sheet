@@ -1,0 +1,56 @@
+//tc: o(n*10^n)
+class Solution {
+public:
+int ans = 0;
+vector<vector<int>>t;
+void solve(int start,int limit,int n){
+
+    if(start>=limit) return;
+
+    bool unique = true;
+    int num = start;
+        unordered_map<int,int>mp;
+
+        while(num!=0){
+            int digit = num%10;
+            mp[digit]++;
+            if(mp[digit]>1) unique = false;
+            num = num/10;
+        }
+        
+        if(unique==true) ans++;
+
+        solve(start+1,limit,n);
+    }
+
+    int countNumbersWithUniqueDigits(int n) {
+        int start = 0;
+        int limit = pow(10,n);
+        
+        solve(start,limit,n);
+        return ans;
+    }
+};
+
+//approach 2
+class Solution {
+public:
+    int countNumbersWithUniqueDigits(int n) {
+        //combination waala concept
+        //here n means n unique digit number.(n=1 means 0 to 9,n=2 means 0 to 99,n=3 means o to 999)
+        if(n==0) return 1;
+        int ans = 10; //unique numbers from 0 to 9(n=1)
+
+        int unique_digits = 9; //first digit possiblity
+        int available = 9; //remaining unused digits
+
+        while(n>1 && available>0){
+            unique_digits *= available;
+            ans += unique_digits;
+            available--;
+            n--;
+        } 
+
+        return ans;
+    }
+};
