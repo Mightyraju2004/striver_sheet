@@ -1,0 +1,32 @@
+class Solution {
+public:
+    int bulbSwitch(int n) {
+    //     int ans = 0;
+
+    //     vector<int>res(n+1,1);
+    //      //round 2,round 3 and so on
+    //      for(int i=2;i<=n;i++){
+    //         for(int j=i;j<=n;j+=i){
+    //             if(res[j]==0) res[j] = 1;
+    //             else res[j] = 0;
+    //         }
+    //      }
+
+    //    for(int num:res){
+    //     if(num==1) ans++;
+    //    }
+
+    //    return ans-1;//// Subtract 1 to exclude dummy index 0
+    return sqrt(n); //for n=16(total 16 bulbs) bulb 1,4,9,16 are on while all others bulb are off
+    }
+};
+
+// Divisors of any positive integer n always come in pairs (a, b) such that a * b = n.
+//divisor count of normal numbers is always even while sqrt number ka divisor count is always odd
+// - Normal (Non-Square) Numbers -> Even Divisors:
+//   - For any divisor a, its partner b = n / a is a different number (a != b). Because every divisor has a unique partner, all divisors group cleanly into pairs of 2, making the total count even.
+//   - Example (n = 12): (1, 12), (2, 6), (3, 4) -> 3 pairs * 2 = 6 divisors (even).
+
+// - Perfect Square Numbers -> Odd Divisors:
+//   - When n = k^2, every divisor pair still has two distinct numbers except for the square root k, which pairs with itself (k * k = n). Since k is only counted once instead of twice, the total count becomes (even pairs) + 1, which is always odd.
+//   - Example (n = 16): (1, 16), (2, 8), and (4 * 4 -> counted once as 4) -> 2 + 2 + 1 = 5 divisors (odd).
